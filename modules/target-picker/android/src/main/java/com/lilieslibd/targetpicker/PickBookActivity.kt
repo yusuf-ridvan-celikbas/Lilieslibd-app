@@ -1,4 +1,4 @@
-package com.lilieslib.targetpicker
+package com.lilieslibd.targetpicker
 
 import android.app.Activity
 import android.content.Intent
@@ -23,7 +23,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
-import com.lilieslib.targetpicker.TargetContract as C
+import com.lilieslibd.targetpicker.TargetContract as C
 import java.util.concurrent.Executors
 
 /**
@@ -64,7 +64,7 @@ class PickBookActivity : Activity() {
       orientation = LinearLayout.VERTICAL
       setBackgroundColor(p.background)
     }
-    root.addView(ui.header(ui.tr("Pick a book", "Kitap seç"), ui.tr("From Lilies Lib, for Target", "Lilies Lib'den, Target için")))
+    root.addView(ui.header(ui.tr("Pick a book", "Kitap seç"), ui.tr("From Lilieslibd, for Target", "Lilieslibd'den, Target için")))
 
     val search = EditText(this).apply {
       hint = ui.tr("Search title or author", "Başlık veya yazar ara")
@@ -152,15 +152,15 @@ class PickBookActivity : Activity() {
       val result = try {
         LiliesDb.readBooks(this)
       } catch (e: Exception) {
-        Log.w(TAG, "Could not read the Lilies Lib database", e)
+        Log.w(TAG, "Could not read the Lilieslibd database", e)
         null
       }
       main.post {
         if (isFinishing || isDestroyed) return@post
         allBooks = result ?: emptyList()
         emptyView.text = if (result == null)
-          ui.tr("Couldn't open your library. Open Lilies Lib once and try again.", "Kütüphane açılamadı. Lilies Lib'i bir kez açıp tekrar deneyin.")
-        else ui.tr("No books in Lilies Lib yet.", "Lilies Lib'de henüz kitap yok.")
+          ui.tr("Couldn't open your library. Open Lilieslibd once and try again.", "Kütüphane açılamadı. Lilieslibd'i bir kez açıp tekrar deneyin.")
+        else ui.tr("No books in Lilieslibd yet.", "Lilieslibd'de henüz kitap yok.")
         applyFilter()
       }
     }

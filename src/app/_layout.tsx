@@ -38,7 +38,7 @@ export default function RootLayout() {
 }
 
 /**
- * Target'tan "Lilies Lib'e gönder" ile kitap eklenebilir (modules/target-picker, ayrı süreç).
+ * Target'tan "Lilieslibd'e gönder" ile kitap eklenebilir (modules/target-picker, ayrı süreç).
  * Sorgular hiç bayatlamadığı için (staleTime: Infinity) uygulama öne geldiğinde kitaplar
  * tablosu değişmiş mi bakılır; değiştiyse listeler tazelenir.
  */

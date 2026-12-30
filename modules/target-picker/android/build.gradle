@@ -3,11 +3,11 @@ plugins {
   id 'expo-module-gradle-plugin'
 }
 
-group = 'com.lilieslib'
+group = 'com.lilieslibd'
 version = '1.0.0'
 
 android {
-  namespace "com.lilieslib.targetpicker"
+  namespace "com.lilieslibd.targetpicker"
   defaultConfig {
     versionCode 1
     versionName '1.0.0'

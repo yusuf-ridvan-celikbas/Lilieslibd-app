@@ -1,4 +1,4 @@
-package com.lilieslib.targetpicker
+package com.lilieslibd.targetpicker
 
 import android.content.ContentValues
 import android.content.Context
@@ -12,7 +12,7 @@ import java.util.Locale
 import java.util.TimeZone
 
 /**
- * Access to Lilies Lib's own SQLite file for the Target extension.
+ * Access to Lilieslibd's own SQLite file for the Target extension.
  *
  * IMPORTANT: everything that uses this class runs in the separate `:target` process (see
  * AndroidManifest.xml). The app itself opens the same file with expo-sqlite, which bundles its own

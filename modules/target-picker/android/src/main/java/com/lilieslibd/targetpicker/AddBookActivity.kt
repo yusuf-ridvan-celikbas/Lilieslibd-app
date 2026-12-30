@@ -1,4 +1,4 @@
-package com.lilieslib.targetpicker
+package com.lilieslibd.targetpicker
 
 import android.app.Activity
 import android.content.Intent
@@ -11,12 +11,12 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import com.lilieslib.targetpicker.TargetContract as C
+import com.lilieslibd.targetpicker.TargetContract as C
 import java.util.concurrent.Executors
 
 /**
  * Answers Target's `com.ridvan.target.action.ADD_BOOK` (contract v1): the user sends one of their
- * Target books to Lilies Lib by hand. Shows the book and asks to confirm; if a book with the same title
+ * Target books to Lilieslibd by hand. Shows the book and asks to confirm; if a book with the same title
  * already exists it is offered instead of making a duplicate.
  *
  * Confirm → RESULT_OK with contract_version + book_id (new or existing). Back / close → RESULT_CANCELED.
@@ -54,7 +54,7 @@ class AddBookActivity : Activity() {
       orientation = LinearLayout.VERTICAL
       setBackgroundColor(ui.p.background)
     }
-    root.addView(ui.header(ui.tr("Add to Lilies Lib", "Lilies Lib'e ekle"), ui.tr("Sent from Target", "Target'tan gönderildi")))
+    root.addView(ui.header(ui.tr("Add to Lilieslibd", "Lilieslibd'e ekle"), ui.tr("Sent from Target", "Target'tan gönderildi")))
     content = LinearLayout(this).apply {
       orientation = LinearLayout.VERTICAL
       setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(24))
@@ -116,8 +116,8 @@ class AddBookActivity : Activity() {
         if (id != null) answer(id) else {
           busy = false
           content.addView(note(ui.tr(
-            "Couldn't add the book. Open Lilies Lib once and try again.",
-            "Kitap eklenemedi. Lilies Lib'i bir kez açıp tekrar deneyin.",
+            "Couldn't add the book. Open Lilieslibd once and try again.",
+            "Kitap eklenemedi. Lilieslibd'i bir kez açıp tekrar deneyin.",
           )), 1)
         }
       }

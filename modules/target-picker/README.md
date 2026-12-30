@@ -1,6 +1,6 @@
 # target-picker
 
-Android-only local module: the **Target** app's optional Lilies Lib extension.
+Android-only local module: the **Target** app's optional Lilieslibd extension.
 Contract v1 is defined by Target (`docs/lilies-lib-contract.md` in the Target repo).
 
 | Piece | What it does |

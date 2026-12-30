@@ -1,4 +1,4 @@
-# Lilies Lib
+# Lilieslibd
 
 A calm, fully offline **home library tracker** for Android (built with Expo / React Native).
 

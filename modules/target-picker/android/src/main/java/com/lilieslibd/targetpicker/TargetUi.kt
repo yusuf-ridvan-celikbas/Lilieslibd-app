@@ -1,4 +1,4 @@
-package com.lilieslib.targetpicker
+package com.lilieslibd.targetpicker
 
 import android.app.Activity
 import android.content.res.ColorStateList
@@ -21,7 +21,7 @@ import java.util.Locale
 
 /** Contract constants shared by the picker, ADD_BOOK and the library provider (Target: docs/lilies-lib-contract.md). */
 object TargetContract {
-  /** Highest contract version Lilies Lib speaks. Always answer <= what Target asked for. */
+  /** Highest contract version Lilieslibd speaks. Always answer <= what Target asked for. */
   const val VERSION = 1
   const val EXTRA_CONTRACT_VERSION = "contract_version"
   const val EXTRA_BOOK_ID = "book_id"
@@ -32,7 +32,7 @@ object TargetContract {
   const val EXTRA_PUBLISHED_YEAR = "published_year"
 }
 
-/** Lilies Lib's colours (src/theme/tokens.ts) and small view helpers for the native Target screens. */
+/** Lilieslibd's colours (src/theme/tokens.ts) and small view helpers for the native Target screens. */
 class TargetUi(private val activity: Activity) {
   data class Palette(
     val background: Int,

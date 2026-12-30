@@ -1,4 +1,4 @@
-package com.lilieslib.targetpicker
+package com.lilieslibd.targetpicker
 
 import android.content.ContentProvider
 import android.content.ContentValues
@@ -7,10 +7,10 @@ import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
 import android.util.Log
-import com.lilieslib.targetpicker.TargetContract as C
+import com.lilieslibd.targetpicker.TargetContract as C
 
 /**
- * Read-only library for Target's sync / "Refresh from Lilies Lib" (contract v1):
+ * Read-only library for Target's sync / "Refresh from Lilieslibd" (contract v1):
  * `content://com.anonymous.eighteeneleven.target/books` → one row per non-deleted book with the
  * same fields as the picker extras. Protected by the dangerous-level permission
  * `com.anonymous.eighteeneleven.permission.READ_LIBRARY` (the user allows it in an Android dialog).
@@ -37,7 +37,7 @@ class LibraryProvider : ContentProvider() {
     val books = try {
       LiliesDb.readBooks(context!!)
     } catch (e: Exception) {
-      Log.w(TAG, "Could not read the Lilies Lib database", e)
+      Log.w(TAG, "Could not read the Lilieslibd database", e)
       emptyList()
     }
     for (b in books) {
@@ -58,7 +58,7 @@ class LibraryProvider : ContentProvider() {
   }
 
   override fun getType(uri: Uri): String? =
-    if (matcher.match(uri) == BOOKS) "vnd.android.cursor.dir/vnd.lilieslib.book" else null
+    if (matcher.match(uri) == BOOKS) "vnd.android.cursor.dir/vnd.lilieslibd.book" else null
 
   override fun insert(uri: Uri, values: ContentValues?): Uri? = null
   override fun update(uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?) = 0

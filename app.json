@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Lilies Lib",
-    "slug": "lilies-lib",
+    "name": "Lilieslibd",
+    "slug": "lilieslibd",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "lilieslib",
+    "scheme": "lilieslibd",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/images/icon.png",
@@ -61,7 +61,7 @@
           "widgets": [
             {
               "name": "ReadingWidget",
-              "displayName": "Lilies Lib",
+              "displayName": "Lilieslibd",
               "description": "Şu an okuduğunuz kitaplar / Books you are currently reading",
               "android": {
                 "targetCellWidth": 3,
