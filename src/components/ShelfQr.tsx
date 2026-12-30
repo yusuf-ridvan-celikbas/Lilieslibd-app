@@ -33,8 +33,8 @@ export function ShelfQrSheet({ label, onClose }: { label: ShelfLabel; onClose: (
     setBusy(kind);
     setError(null);
     try {
-      if (kind === 'print') await printLabels([label], 'large');
-      else await shareLabels([label], 'large', t('shelves.sharePdf'));
+      if (kind === 'print') await printLabels([label]);
+      else await shareLabels([label], t('shelves.sharePdf'));
     } catch (err) {
       setError(errorMessage(err, t));
     } finally {

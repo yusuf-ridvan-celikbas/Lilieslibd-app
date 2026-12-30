@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { useLocations } from '@/api/hooks';
-import { Button, Card, Chip, errorMessage, ErrorState, ListRow, Loading, Screen, Txt } from '@/components/ui';
-import { printLabels, shareLabels, type LabelSize, type ShelfLabel } from '@/lib/shelfLabels';
+import { Button, Card, errorMessage, ErrorState, ListRow, Loading, Screen, Txt } from '@/components/ui';
+import { printLabels, shareLabels, type ShelfLabel } from '@/lib/shelfLabels';
 import { ALL_SHELVES_LINK, shelfLink, shelfName } from '@/lib/shelfQr';
 import { useTheme } from '@/theme/SettingsProvider';
 import { space } from '@/theme/tokens';
@@ -19,7 +19,6 @@ export default function ShelfLabelsScreen() {
   const locations = useLocations();
   // Varsayılan hepsi seçili; sadece çıkarılanlar tutulur.
   const [excluded, setExcluded] = useState<string[]>([]);
-  const [size, setSize] = useState<LabelSize>('small');
   const [busy, setBusy] = useState<'print' | 'share' | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -36,8 +35,8 @@ export default function ShelfLabelsScreen() {
     setBusy(kind);
     setError(null);
     try {
-      if (kind === 'print') await printLabels(selected, size);
-      else await shareLabels(selected, size, t('shelves.sharePdf'));
+      if (kind === 'print') await printLabels(selected);
+      else await shareLabels(selected, t('shelves.sharePdf'));
     } catch (err) {
       setError(errorMessage(err, t));
     } finally {
@@ -50,11 +49,6 @@ export default function ShelfLabelsScreen() {
       <Txt muted style={{ marginBottom: space.md }}>
         {t('shelves.labelsHint')}
       </Txt>
-      <View style={{ flexDirection: 'row', gap: space.sm, marginBottom: space.lg }}>
-        <Chip label={t('shelves.small')} active={size === 'small'} onPress={() => setSize('small')} />
-        <Chip label={t('shelves.large')} active={size === 'large'} onPress={() => setSize('large')} />
-      </View>
-
       <View style={{ flexDirection: 'row', gap: space.sm }}>
         <Button label={t('shelves.print')} icon="print-outline" style={{ flex: 1 }} loading={busy === 'print'} disabled={!!busy || !selected.length} onPress={() => run('print')} />
         <Button label={t('shelves.sharePdf')} icon="share-outline" variant="secondary" style={{ flex: 1 }} loading={busy === 'share'} disabled={!!busy || !selected.length} onPress={() => run('share')} />

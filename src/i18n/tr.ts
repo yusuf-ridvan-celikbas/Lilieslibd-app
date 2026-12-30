@@ -276,8 +276,6 @@ const tr = {
     print: 'Yazdır',
     sharePdf: 'PDF paylaş',
     labelsHint: 'Etiketler A4 kâğıda dizilir. %100 boyutta yazdırıp kesik çizgilerden kesin.',
-    small: 'Küçük (4 cm)',
-    large: 'Büyük (6 cm)',
     selected_one: '{{count}} etiket seçili',
     selected_other: '{{count}} etiket seçili',
     selectAll: 'Tümünü seç',

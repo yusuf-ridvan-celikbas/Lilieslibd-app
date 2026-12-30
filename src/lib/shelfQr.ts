@@ -37,9 +37,12 @@ export function parseShelfLink(raw: string): ShelfTarget | null {
 /** QR standardının istediği boş kenar (modül). */
 const QUIET_ZONE = 4;
 
-/** QR'ın SVG yolu; hem ekranda (react-native-svg) hem PDF'te aynı çizim kullanılır. */
+/**
+ * QR'ın SVG yolu; hem ekranda (react-native-svg) hem PDF'te aynı çizim kullanılır.
+ * 'L' daha az kare demek: aynı ölçüde kareler büyür, çok küçük etiketler daha kolay okunur.
+ */
 export function qrPath(value: string): { size: number; d: string } {
-  const qr = createQr(0, 'M');
+  const qr = createQr(0, 'L');
   qr.addData(value);
   qr.make();
   const n = qr.getModuleCount();

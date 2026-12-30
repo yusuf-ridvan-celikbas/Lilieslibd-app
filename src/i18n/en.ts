@@ -278,8 +278,6 @@ const en: Translation = {
     print: 'Print',
     sharePdf: 'Share PDF',
     labelsHint: 'Labels are laid out on A4 paper. Print at 100% size and cut along the dashed lines.',
-    small: 'Small (4 cm)',
-    large: 'Large (6 cm)',
     selected_one: '{{count}} label selected',
     selected_other: '{{count}} labels selected',
     selectAll: 'Select all',
