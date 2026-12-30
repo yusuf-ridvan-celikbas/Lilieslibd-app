@@ -137,7 +137,7 @@ export function StarRating({ value, onChange, size = 28 }: { value: number | nul
             onChange?.(n);
           }}
         >
-          <Ionicons name={value && n <= value ? 'star' : 'star-outline'} size={size} color={colors.warning} />
+          <Ionicons name={value && n <= value ? 'star' : 'star-outline'} size={size} color={value && n <= value ? colors.gold : colors.textFaint} />
         </Pressable>
       ))}
     </View>

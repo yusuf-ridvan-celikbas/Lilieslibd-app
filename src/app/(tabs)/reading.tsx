@@ -65,7 +65,7 @@ export default function ReadingScreen() {
             void inProgress.refetch();
             void finished.refetch();
           }}
-          tintColor={colors.accent}
+          tintColor={colors.accentText}
         />
       }
     >
@@ -141,7 +141,7 @@ function GoalCard({ goal }: { goal: ReadingGoal }) {
     <Card>
       <View style={styles.goalRow}>
         <ProgressRing percent={goal.percent_complete} size={72} stroke={7}>
-          <Txt size="small" weight="700" color={colors.accent}>
+          <Txt size="small" weight="700" color={colors.accentText}>
             %{Math.round(goal.percent_complete)}
           </Txt>
         </ProgressRing>
@@ -150,7 +150,7 @@ function GoalCard({ goal }: { goal: ReadingGoal }) {
           <Txt muted size="small">
             {t('reading.progress', { done: goal.completed_books, target: goal.target_books })} · {t('reading.daysLeft', { count: goal.days_remaining })}
           </Txt>
-          <Txt size="small" weight="500" color={goal.is_on_track ? colors.accent : colors.warning}>
+          <Txt size="small" weight="500" color={goal.is_on_track ? colors.accentText : colors.warning}>
             {goal.is_on_track ? t('reading.onTrack') : t('reading.behind')}
             {goal.suggested_daily_pages > 0 ? ` · ${t('reading.suggestedPages', { count: Math.ceil(goal.suggested_daily_pages) })}` : ''}
           </Txt>
@@ -219,8 +219,8 @@ function BorrowedRow({ book }: { book: BorrowedBook }) {
             </Txt>
           ) : null}
           <View style={styles.borrowedTag}>
-            <Ionicons name="arrow-down-circle-outline" size={13} color={colors.accent} />
-            <Txt size="tiny" color={colors.accent} weight="600">
+            <Ionicons name="arrow-down-circle-outline" size={13} color={colors.accentText} />
+            <Txt size="tiny" color={colors.accentText} weight="600">
               {t('reading.borrowedFrom', { name: book.borrower.name })}
             </Txt>
           </View>

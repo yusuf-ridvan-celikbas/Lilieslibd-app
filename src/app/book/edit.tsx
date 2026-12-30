@@ -164,7 +164,7 @@ function BookForm({ id, initial }: { id?: string; initial: Form }) {
           // Uzun formda Kaydet'e ulaşmak için aşağı kaydırmak gerekmesin.
           headerRight: () => (
             <Pressable onPress={submit} disabled={save.isPending} hitSlop={10} style={{ paddingHorizontal: space.sm }}>
-              <Txt weight="600" color={colors.accent}>
+              <Txt weight="600" color={colors.accentText}>
                 {t('common.save')}
               </Txt>
             </Pressable>

@@ -3,25 +3,28 @@ import { Platform } from 'react-native';
 import type { BookStatus } from '@/api/types';
 
 /**
- * Göz yormayan, düşük kontrastlı sıcak nötrler + tek bir sakin vurgu
- * rengi (adaçayı yeşili). Saf beyaz/siyah kullanılmaz; durum renkleri
- * doygunluğu düşük tutulur ki liste ekranları "bağırmasın".
+ * Marka renkleri (Lilieslibd-ico/color-codes.txt): yeşil #8EBC75, altın
+ * sarısı #FFD400, beyaz #FFFFFF. Yeşil ve altın beyaz üstünde yazı için fazla
+ * açık: dolgularda `accent`/`gold`, yazı ve ikonlarda aynı tonun koyusu
+ * `accentText`/`warning` kullanılır (WCAG AA, 4.5:1).
  */
 const light = {
-  background: '#F5F3EE',
-  surface: '#FFFEFB',
-  surfaceMuted: '#EEEAE2',
-  border: '#E6E1D7',
+  background: '#F7FAF5',
+  surface: '#FFFFFF',
+  surfaceMuted: '#ECF2E8',
+  border: '#DCE6D6',
   text: '#2B2A27',
-  textMuted: '#77736B',
-  textFaint: '#A6A198',
-  accent: '#5E8A6D',
-  accentSoft: '#E2EBE4',
-  onAccent: '#FFFFFF',
+  textMuted: '#6B7266',
+  textFaint: '#9DA597',
+  accent: '#8EBC75',
+  accentText: '#46712F',
+  accentSoft: '#E4F0DD',
+  onAccent: '#1B2A14',
+  gold: '#FFD400',
   danger: '#B5655B',
   dangerSoft: '#F4E3E0',
-  warning: '#B88A4A',
-  warningSoft: '#F4EAD9',
+  warning: '#806400',
+  warningSoft: '#FFF5C2',
   overlay: 'rgba(30, 28, 24, 0.35)',
 };
 
@@ -33,13 +36,15 @@ const dark: typeof light = {
   text: '#ECEAE4',
   textMuted: '#A19D94',
   textFaint: '#6E6B64',
-  accent: '#8DB59A',
-  accentSoft: '#243028',
-  onAccent: '#132017',
+  accent: '#8EBC75',
+  accentText: '#8EBC75',
+  accentSoft: '#26331F',
+  onAccent: '#1B2A14',
+  gold: '#FFD400',
   danger: '#D98E84',
   dangerSoft: '#3A2522',
-  warning: '#D9B27A',
-  warningSoft: '#3A3022',
+  warning: '#FFD400',
+  warningSoft: '#3A3310',
   overlay: 'rgba(0, 0, 0, 0.55)',
 };
 
@@ -48,8 +53,8 @@ export const palettes = { light, dark };
 
 /** Klavyenin üstündeki ‹ › Tamam araç çubuğu için uygulama renkleri. */
 export const keyboardToolbarTheme = {
-  light: { primary: light.accent, disabled: light.textFaint, background: light.surfaceMuted, ripple: light.accentSoft },
-  dark: { primary: dark.accent, disabled: dark.textFaint, background: dark.surfaceMuted, ripple: dark.accentSoft },
+  light: { primary: light.accentText, disabled: light.textFaint, background: light.surfaceMuted, ripple: light.accentSoft },
+  dark: { primary: dark.accentText, disabled: dark.textFaint, background: dark.surfaceMuted, ripple: dark.accentSoft },
 };
 
 /** Kitap durumu → [yazı rengi, zemin rengi] — her iki temada da yumuşak. */
@@ -57,9 +62,9 @@ export function statusColors(status: BookStatus, scheme: 'light' | 'dark'): [str
   const l = scheme === 'light';
   switch (status) {
     case 'available':
-      return l ? ['#4F7A5D', '#E2EBE4'] : ['#8DB59A', '#243028'];
+      return l ? ['#46712F', '#E4F0DD'] : ['#8EBC75', '#26331F'];
     case 'reading':
-      return l ? ['#9A7034', '#F4EAD9'] : ['#D9B27A', '#3A3022'];
+      return l ? ['#806400', '#FFF5C2'] : ['#FFD400', '#3A3310'];
     case 'read':
       return l ? ['#4E6E8E', '#E1E8F0'] : ['#9DB8D4', '#222C37'];
     case 'loaned':
@@ -69,7 +74,7 @@ export function statusColors(status: BookStatus, scheme: 'light' | 'dark'): [str
     case 'lost':
       return l ? ['#A0574D', '#F4E3E0'] : ['#D98E84', '#3A2522'];
     default:
-      return l ? ['#77736B', '#EEEAE2'] : ['#A19D94', '#282925'];
+      return l ? ['#6B7266', '#ECF2E8'] : ['#A19D94', '#282925'];
   }
 }
 

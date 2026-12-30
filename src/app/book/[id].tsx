@@ -137,7 +137,7 @@ export default function BookDetailScreen() {
       <ScrollView
         style={{ backgroundColor: colors.background }}
         contentContainerStyle={{ padding: space.lg, paddingBottom: 80 }}
-        refreshControl={<RefreshControl refreshing={book.isRefetching} onRefresh={() => void book.refetch()} tintColor={colors.accent} />}
+        refreshControl={<RefreshControl refreshing={book.isRefetching} onRefresh={() => void book.refetch()} tintColor={colors.accentText} />}
       >
         {/* Başlık alanı */}
         <View style={styles.hero}>

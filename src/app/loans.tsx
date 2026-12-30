@@ -21,7 +21,7 @@ export default function LoansScreen() {
   const returned = loans.data?.filter((l) => l.status !== 'active') ?? [];
 
   return (
-    <Screen edgeTop={false} refreshControl={<RefreshControl refreshing={loans.isRefetching} onRefresh={() => void loans.refetch()} tintColor={colors.accent} />}>
+    <Screen edgeTop={false} refreshControl={<RefreshControl refreshing={loans.isRefetching} onRefresh={() => void loans.refetch()} tintColor={colors.accentText} />}>
       <SectionTitle>{t('loans.active')}</SectionTitle>
       {active.length ? (
         <View style={{ gap: space.sm }}>

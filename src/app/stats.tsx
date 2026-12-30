@@ -24,7 +24,7 @@ export default function StatsScreen() {
   return (
     <Screen
       edgeTop={false}
-      refreshControl={<RefreshControl refreshing={stats.isRefetching} onRefresh={() => void stats.refetch()} tintColor={colors.accent} />}
+      refreshControl={<RefreshControl refreshing={stats.isRefetching} onRefresh={() => void stats.refetch()} tintColor={colors.accentText} />}
     >
       {/* Tüm zamanlar — sayılar grafik değil, büyük rakamlar */}
       <View style={styles.tiles}>

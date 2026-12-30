@@ -25,7 +25,7 @@ export default function WishlistScreen() {
       ) : list.isError ? (
         <ErrorState error={list.error} onRetry={() => void list.refetch()} />
       ) : (
-        <Screen edgeTop={false} refreshControl={<RefreshControl refreshing={list.isRefetching} onRefresh={() => void list.refetch()} tintColor={colors.accent} />}>
+        <Screen edgeTop={false} refreshControl={<RefreshControl refreshing={list.isRefetching} onRefresh={() => void list.refetch()} tintColor={colors.accentText} />}>
           {list.data?.length ? (
             <View style={{ gap: space.sm }}>
               {list.data.map((item) => (

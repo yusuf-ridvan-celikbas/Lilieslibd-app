@@ -14,8 +14,8 @@ export default function MoreScreen() {
   const dueCount = (reminders.data?.overdue_count ?? 0) + (reminders.data?.upcoming_count ?? 0);
 
   const badge = dueCount ? (
-    <View style={[styles.badge, { backgroundColor: reminders.data?.overdue_count ? colors.danger : colors.warning }]}>
-      <Txt size="tiny" weight="700" color="#fff">
+    <View style={[styles.badge, { backgroundColor: reminders.data?.overdue_count ? colors.danger : colors.gold }]}>
+      <Txt size="tiny" weight="700" color={reminders.data?.overdue_count ? '#fff' : colors.onAccent}>
         {dueCount}
       </Txt>
     </View>

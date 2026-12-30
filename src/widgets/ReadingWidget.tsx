@@ -16,10 +16,10 @@ export type ReadingWidgetProps = {
 
 const ReadingWidgetView = (props: ReadingWidgetProps) => {
   'widget';
-  const bg = props.dark ? '#1E1F1C' : '#FFFEFB';
+  const bg = props.dark ? '#1E1F1C' : '#FFFFFF';
   const text = props.dark ? '#ECEAE4' : '#2B2A27';
-  const muted = props.dark ? '#A19D94' : '#77736B';
-  const accent = props.dark ? '#8DB59A' : '#5E8A6D';
+  const muted = props.dark ? '#A19D94' : '#6B7266';
+  const accent = props.dark ? '#8EBC75' : '#46712F';
 
   return (
     <Column modifiers={[fillMaxSize(), background(bg), paddingAll(14)]}>

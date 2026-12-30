@@ -38,7 +38,7 @@ export default function TabsLayout() {
       <Tabs
         screenOptions={{
           headerShown: false,
-          tabBarActiveTintColor: colors.accent,
+          tabBarActiveTintColor: colors.accentText,
           tabBarInactiveTintColor: colors.textFaint,
           // Yükseklik Android'in gezinme çubuğu (geri/ana ekran tuşları) kadar
           // artırılır — aksi halde sekmeler o çubuğun ALTINDA kalıp dokunuşlar

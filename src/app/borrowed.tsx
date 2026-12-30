@@ -43,7 +43,7 @@ export default function BorrowedScreen() {
       ) : list.isError ? (
         <ErrorState error={list.error} onRetry={() => void list.refetch()} />
       ) : (
-        <Screen edgeTop={false} refreshControl={<RefreshControl refreshing={list.isRefetching} onRefresh={() => void list.refetch()} tintColor={colors.accent} />}>
+        <Screen edgeTop={false} refreshControl={<RefreshControl refreshing={list.isRefetching} onRefresh={() => void list.refetch()} tintColor={colors.accentText} />}>
           {active.length ? (
             <View style={{ gap: space.sm }}>
               {active.map((b) => (

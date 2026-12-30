@@ -179,7 +179,7 @@ export function Button({ label, icon, variant = 'primary', loading, small, disab
   const { colors } = useTheme();
   const palette = {
     primary: { bg: colors.accent, fg: colors.onAccent },
-    secondary: { bg: colors.accentSoft, fg: colors.accent },
+    secondary: { bg: colors.accentSoft, fg: colors.accentText },
     ghost: { bg: 'transparent', fg: colors.textMuted },
     danger: { bg: colors.dangerSoft, fg: colors.danger },
   }[variant];
@@ -363,7 +363,7 @@ export function Loading() {
   const { colors } = useTheme();
   return (
     <View style={styles.center}>
-      <ActivityIndicator color={colors.accent} />
+      <ActivityIndicator color={colors.accentText} />
     </View>
   );
 }
@@ -499,7 +499,7 @@ export function ListRow({
     >
       {icon ? (
         <View style={[styles.rowIcon, { backgroundColor: danger ? colors.dangerSoft : colors.accentSoft }]}>
-          <Ionicons name={icon} size={18} color={danger ? colors.danger : colors.accent} />
+          <Ionicons name={icon} size={18} color={danger ? colors.danger : colors.accentText} />
         </View>
       ) : null}
       <View style={{ flex: 1 }}>

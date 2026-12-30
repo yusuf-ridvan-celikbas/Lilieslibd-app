@@ -41,6 +41,7 @@ class TargetUi(private val activity: Activity) {
     val text: Int,
     val textMuted: Int,
     val accent: Int,
+    val accentText: Int,
     val accentSoft: Int,
     val onAccent: Int,
   )
@@ -54,18 +55,20 @@ class TargetUi(private val activity: Activity) {
     border = Color.parseColor("#31322E"),
     text = Color.parseColor("#ECEAE4"),
     textMuted = Color.parseColor("#A19D94"),
-    accent = Color.parseColor("#8DB59A"),
-    accentSoft = Color.parseColor("#243028"),
-    onAccent = Color.parseColor("#132017"),
+    accent = Color.parseColor("#8EBC75"),
+    accentText = Color.parseColor("#8EBC75"),
+    accentSoft = Color.parseColor("#26331F"),
+    onAccent = Color.parseColor("#1B2A14"),
   ) else Palette(
-    background = Color.parseColor("#F5F3EE"),
-    surface = Color.parseColor("#FFFEFB"),
-    border = Color.parseColor("#E6E1D7"),
+    background = Color.parseColor("#F7FAF5"),
+    surface = Color.parseColor("#FFFFFF"),
+    border = Color.parseColor("#DCE6D6"),
     text = Color.parseColor("#2B2A27"),
-    textMuted = Color.parseColor("#77736B"),
-    accent = Color.parseColor("#5E8A6D"),
-    accentSoft = Color.parseColor("#E2EBE4"),
-    onAccent = Color.parseColor("#FFFFFF"),
+    textMuted = Color.parseColor("#6B7266"),
+    accent = Color.parseColor("#8EBC75"),
+    accentText = Color.parseColor("#46712F"),
+    accentSoft = Color.parseColor("#E4F0DD"),
+    onAccent = Color.parseColor("#1B2A14"),
   )
 
   private val turkish = Locale.getDefault().language == "tr"
@@ -120,7 +123,7 @@ class TargetUi(private val activity: Activity) {
     setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
     typeface = Typeface.DEFAULT_BOLD
     setPadding(dp(16), dp(14), dp(16), dp(14))
-    setTextColor(if (primary) p.onAccent else p.accent)
+    setTextColor(if (primary) p.onAccent else p.accentText)
     background = RippleDrawable(
       ColorStateList.valueOf(if (primary) p.accentSoft else p.accentSoft),
       if (primary) rounded(p.accent, null) else rounded(Color.TRANSPARENT, p.accent),

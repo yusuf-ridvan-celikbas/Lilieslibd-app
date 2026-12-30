@@ -94,17 +94,17 @@ export function PickerSheet({
       {onCreate && query.trim().length > 1 && !exactExists ? (
         <Pressable onPress={create} style={[styles.create, { backgroundColor: colors.accentSoft }]}>
           {creating ? (
-            <ActivityIndicator color={colors.accent} />
+            <ActivityIndicator color={colors.accentText} />
           ) : (
-            <Ionicons name="add-circle" size={20} color={colors.accent} />
+            <Ionicons name="add-circle" size={20} color={colors.accentText} />
           )}
-          <Txt weight="600" color={colors.accent}>
+          <Txt weight="600" color={colors.accentText}>
             {t('form.createNew', { name: query.trim() })}
           </Txt>
         </Pressable>
       ) : null}
       {loading ? (
-        <ActivityIndicator style={{ margin: space.xl }} color={colors.accent} />
+        <ActivityIndicator style={{ margin: space.xl }} color={colors.accentText} />
       ) : (
         <FlatList
           data={filtered}
@@ -130,7 +130,7 @@ export function PickerSheet({
                 <Ionicons
                   name={isSelected ? (multiple ? 'checkbox' : 'checkmark-circle') : multiple ? 'square-outline' : 'ellipse-outline'}
                   size={22}
-                  color={isSelected ? colors.accent : colors.textFaint}
+                  color={isSelected ? colors.accentText : colors.textFaint}
                 />
               </Pressable>
             );

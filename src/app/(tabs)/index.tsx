@@ -51,7 +51,7 @@ export default function HomeScreen() {
     <Screen
       title={greeting}
       subtitle={overview.data ? t('home.subtitle', { count: overview.data.total_books }) : undefined}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors.accent} />}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors.accentText} />}
     >
       {/* Bu yıl + hedef */}
       <Card tone="accent">
@@ -59,7 +59,7 @@ export default function HomeScreen() {
           {goal ? (
             <Pressable onPress={() => router.push('/reading')}>
               <ProgressRing percent={goal.percent_complete}>
-                <Txt size="heading" weight="700" color={colors.accent}>
+                <Txt size="heading" weight="700" color={colors.accentText}>
                   {goal.completed_books}
                 </Txt>
                 <Txt size="tiny" muted>
@@ -83,7 +83,7 @@ export default function HomeScreen() {
             </Pressable>
             {!goal ? (
               <Pressable onPress={() => router.push('/reading')}>
-                <Txt size="small" color={colors.accent} weight="600">
+                <Txt size="small" color={colors.accentText} weight="600">
                   + {t('reading.newGoal')}
                 </Txt>
               </Pressable>

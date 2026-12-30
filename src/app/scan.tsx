@@ -135,7 +135,7 @@ export default function ScanScreen() {
           {t('scan.unsupportedWeb')}
         </Txt>
         {manual}
-        {(scan.isPending || looking) ? <ActivityIndicator color={colors.accent} /> : resultPanel}
+        {(scan.isPending || looking) ? <ActivityIndicator color={colors.accentText} /> : resultPanel}
       </Screen>
     );
   }

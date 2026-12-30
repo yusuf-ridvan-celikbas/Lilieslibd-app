@@ -125,7 +125,7 @@ export default function LibraryScreen() {
         onEndReachedThreshold={0.4}
         onEndReached={() => query.hasNextPage && !query.isFetchingNextPage && query.fetchNextPage()}
         refreshControl={
-          <RefreshControl refreshing={query.isRefetching && !query.isFetchingNextPage} onRefresh={() => void query.refetch()} tintColor={colors.accent} />
+          <RefreshControl refreshing={query.isRefetching && !query.isFetchingNextPage} onRefresh={() => void query.refetch()} tintColor={colors.accentText} />
         }
         ListEmptyComponent={
           query.isLoading ? (

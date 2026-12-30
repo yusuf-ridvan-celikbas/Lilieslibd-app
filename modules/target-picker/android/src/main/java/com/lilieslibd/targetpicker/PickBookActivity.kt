@@ -126,7 +126,7 @@ class PickBookActivity : Activity() {
       book.pageCount?.let { parts += ui.tr("$it pages", "$it sayfa") }
       meta.text = parts.joinToString(" · ")
       meta.visibility = if (parts.isEmpty()) View.GONE else View.VISIBLE
-      meta.setTextColor(if (book.reading) ui.p.accent else ui.p.textMuted)
+      meta.setTextColor(if (book.reading) ui.p.accentText else ui.p.textMuted)
       return row
     }
 

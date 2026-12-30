@@ -103,7 +103,7 @@ export default function SettingsScreen() {
         </Txt>
       ) : null}
       {message ? (
-        <Txt size="small" color={message.ok ? colors.accent : colors.danger} style={{ marginTop: space.sm }}>
+        <Txt size="small" color={message.ok ? colors.accentText : colors.danger} style={{ marginTop: space.sm }}>
           {message.text}
         </Txt>
       ) : null}

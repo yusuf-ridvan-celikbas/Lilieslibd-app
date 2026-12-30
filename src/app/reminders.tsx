@@ -18,7 +18,7 @@ export default function RemindersScreen() {
   return (
     <Screen
       edgeTop={false}
-      refreshControl={<RefreshControl refreshing={reminders.isRefetching} onRefresh={() => void reminders.refetch()} tintColor={colors.accent} />}
+      refreshControl={<RefreshControl refreshing={reminders.isRefetching} onRefresh={() => void reminders.refetch()} tintColor={colors.accentText} />}
     >
       {reminders.data?.items.length ? (
         <View style={{ gap: space.sm }}>
