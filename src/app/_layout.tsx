@@ -14,6 +14,9 @@ import { getDb } from '@/db';
 import { updateReadingWidget } from '@/widgets/updateReadingWidget';
 import { SettingsProvider, useSettings } from '@/theme/SettingsProvider';
 
+// QR kodu okutulup uygulama doğrudan bir raf ekranında açılırsa geri tuşu ana sayfaya dönsün.
+export const unstable_settings = { anchor: '(tabs)' };
+
 void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -114,6 +117,9 @@ function Navigation() {
         <Stack.Screen name="wishlist" options={{ title: t('wishlist.title') }} />
         <Stack.Screen name="stats" options={{ title: t('stats.title') }} />
         <Stack.Screen name="reminders" options={{ title: t('reminders.title') }} />
+        <Stack.Screen name="shelves" options={{ title: t('shelves.title') }} />
+        <Stack.Screen name="shelf/[id]" options={{ title: '' }} />
+        <Stack.Screen name="shelf-labels" options={{ title: t('shelves.labels') }} />
         <Stack.Screen name="manage" options={{ title: t('manage.title') }} />
         <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
       </Stack>

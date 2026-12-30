@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera';
+import { CameraView, useCameraPermissions, type BarcodeScanningResult, type BarcodeType } from 'expo-camera';
 import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
@@ -11,13 +11,17 @@ import { useScanIsbn } from '@/api/hooks';
 import { Button, errorMessage, Field, Screen, Txt } from '@/components/ui';
 import { LocalError } from '@/db';
 import { lookupIsbn } from '@/lib/isbn';
+import { parseShelfLink } from '@/lib/shelfQr';
 import { useTheme } from '@/theme/SettingsProvider';
 import { radius, space } from '@/theme/tokens';
 
 type Result =
   | { kind: 'notFound'; isbn: string }
   | { kind: 'exists'; bookId: string }
+  | { kind: 'notOurs' }
   | { kind: 'error'; message: string };
+
+const ISBN_TYPES: BarcodeType[] = ['ean13', 'ean8', 'upc_a'];
 
 /**
  * Barkod okut → backend Open Library / Google Books'tan bilgileri çekip
@@ -85,6 +89,19 @@ export default function ScanScreen() {
     }
   }
 
+  /** Kameradan gelen kod: raf QR'ı → raf ekranı, diğer QR'lar → uyarı, barkod → ISBN araması. */
+  function onScanned(e: BarcodeScanningResult) {
+    if (e.type !== 'qr') return void lookup(e.data);
+    if (locked.current) return;
+    locked.current = true;
+    const target = parseShelfLink(e.data);
+    if (Platform.OS !== 'web') {
+      void Haptics.notificationAsync(target ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning);
+    }
+    if (!target) setResult({ kind: 'notOurs' });
+    else router.replace(target.kind === 'all' ? '/shelves' : `/shelf/${target.id}`);
+  }
+
   function retry() {
     setResult(null);
     locked.current = false;
@@ -109,6 +126,8 @@ export default function ScanScreen() {
             }
           />
         </>
+      ) : result.kind === 'notOurs' ? (
+        <Txt center>{t('scan.notOurs')}</Txt>
       ) : (
         <Txt center color={colors.danger}>
           {result.message}
@@ -162,13 +181,13 @@ export default function ScanScreen() {
       <CameraView
         style={StyleSheet.absoluteFill}
         facing="back"
-        barcodeScannerSettings={{ barcodeTypes: ['ean13', 'ean8', 'upc_a'] }}
-        onBarcodeScanned={result || (scan.isPending || looking) ? undefined : (e: BarcodeScanningResult) => lookup(e.data)}
+        barcodeScannerSettings={{ barcodeTypes: borrowedMode ? ISBN_TYPES : [...ISBN_TYPES, 'qr'] }}
+        onBarcodeScanned={result || (scan.isPending || looking) ? undefined : onScanned}
       />
       <View style={styles.frameWrap} pointerEvents="none">
         <View style={styles.frame} />
         <Txt color="#fff" center style={{ marginTop: space.lg }}>
-          {(scan.isPending || looking) ? t('scan.looking') : t('scan.hint')}
+          {(scan.isPending || looking) ? t('scan.looking') : t(borrowedMode ? 'scan.hint' : 'scan.hintWithQr')}
         </Txt>
         {(scan.isPending || looking) ? <ActivityIndicator color="#fff" style={{ marginTop: space.md }} /> : null}
       </View>

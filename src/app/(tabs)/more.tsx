@@ -30,6 +30,7 @@ export default function MoreScreen() {
         <ListRow icon="people-outline" label={t('loans.title')} onPress={() => router.push('/loans')} />
         <ListRow icon="arrow-down-circle-outline" label={t('borrowed.title')} onPress={() => router.push('/borrowed')} />
         <ListRow icon="bookmark-outline" label={t('wishlist.title')} onPress={() => router.push('/wishlist')} />
+        <ListRow icon="qr-code-outline" label={t('shelves.title')} detail={t('shelves.moreDesc')} onPress={() => router.push('/shelves')} />
         <ListRow icon="folder-open-outline" label={t('manage.title')} detail={t('more.manage')} onPress={() => router.push('/manage')} />
       </Card>
 

@@ -64,7 +64,10 @@ export function useInvalidateLibrary() {
 export type BookFilters = {
   search?: string;
   status?: BookStatus | '';
+  /** Raf kimliği; 'none' = rafı olmayanlar. */
   location_id?: string;
+  /** Hediye edilen ve kaybolan kitapları dışarıda bırakır. */
+  in_library?: boolean;
   tag_id?: string;
   author_id?: string;
   publisher_id?: string;
@@ -79,6 +82,11 @@ export function useBooks(filters: BookFilters) {
     queryFn: ({ pageParam }) => booksRepo.listBooks(filters, pageParam, PAGE_SIZE),
     getNextPageParam: (last) => (last.meta.current_page < last.meta.last_page ? last.meta.current_page + 1 : undefined),
   });
+}
+
+/** Raf başına kitap sayısı (bkz. countBooksByShelf). */
+export function useShelfCounts() {
+  return useQuery({ queryKey: [...keys.books, 'shelfCounts'], queryFn: booksRepo.countBooksByShelf });
 }
 
 /** Ana sayfa için: son eklenenler (ve toplam sayı). */

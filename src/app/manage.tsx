@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -28,7 +29,8 @@ type Row = { id: string; label: string; color?: string; raw: Record<string, unkn
 export default function ManageScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const [kind, setKind] = useState<Kind>('authors');
+  const params = useLocalSearchParams<{ kind?: Kind }>();
+  const [kind, setKind] = useState<Kind>(params.kind ?? 'authors');
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState<Row | 'new' | null>(null);
 

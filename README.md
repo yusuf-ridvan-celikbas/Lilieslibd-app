@@ -9,6 +9,7 @@ All data lives **on the phone** in a local SQLite database: no account, no login
 - **Library**: search (accent-insensitive, e.g. `donusum` → *Dönüşüm*), status chips, filters by shelf / genre / author / publisher, list or grid view
 - **Add books**: scan the ISBN barcode (details fetched from Open Library → Google Books), or add manually with inline creation of authors, publishers and genres
 - **Book details**: start reading → finished (rating + note), change status, reading history
+- **Shelf QR codes**: print a label for each shelf (and one for the whole library), scan it to see what's on it now
 - **Lending**: lend to a person with a due date, mark as returned; **borrowed books** you have from others
 - **Reminders**: overdue and soon-due loans / borrowed books
 - **Goals**: weekly / monthly / yearly reading goals with progress and suggested pages per day

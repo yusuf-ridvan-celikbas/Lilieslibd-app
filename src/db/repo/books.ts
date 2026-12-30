@@ -101,6 +101,18 @@ async function hydrate(rows: BookRow[]): Promise<Book[]> {
   });
 }
 
+const IN_LIBRARY = "b.status NOT IN ('gifted', 'lost')";
+
+/** Raf kimliği → raftaki kitap sayısı; rafsızlar 'none' altında. */
+export async function countBooksByShelf(): Promise<Record<string, number>> {
+  const db = await getDb();
+  const rows = await db.getAllAsync<{ id: string; n: number }>(
+    `SELECT COALESCE(b.location_id, 'none') AS id, COUNT(*) AS n FROM books b
+     WHERE b.deleted_at IS NULL AND ${IN_LIBRARY} GROUP BY b.location_id`,
+  );
+  return Object.fromEntries(rows.map((r) => [r.id, r.n]));
+}
+
 export async function listBooks(filters: BookFilters, page: number, perPage: number): Promise<PaginatedResponse<Book>> {
   const db = await getDb();
   const where: string[] = ['b.deleted_at IS NULL'];
@@ -114,7 +126,11 @@ export async function listBooks(filters: BookFilters, page: number, perPage: num
     where.push('b.title_fold LIKE ?');
     params.push(`%${fold(filters.search.trim())}%`);
   }
-  if (filters.location_id) {
+  // Hediye edilen / kaybolan kitap artık rafta değil; ödünçteki kitabın yeri ise durur.
+  if (filters.in_library) where.push(IN_LIBRARY);
+  if (filters.location_id === 'none') {
+    where.push('b.location_id IS NULL');
+  } else if (filters.location_id) {
     where.push('b.location_id = ?');
     params.push(filters.location_id);
   }
