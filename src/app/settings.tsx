@@ -1,4 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
+import Constants from 'expo-constants';
 import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
@@ -112,7 +113,7 @@ export default function SettingsScreen() {
       </Txt>
 
       <Txt size="tiny" faint center style={{ marginTop: space.xxl }}>
-        {APP_NAME} · v1.1.0
+        {APP_NAME} · v{Constants.expoConfig?.version}
       </Txt>
     </Screen>
   );
